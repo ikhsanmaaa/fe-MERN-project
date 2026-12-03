@@ -27,6 +27,22 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       # Tag = SHA commit. Tidak pernah `latest`: rollback butuh tag yang tidak berubah.
+      - name: cek variabel build (gagal cepat kalau kosong)
+        env:
+          V0: ${{ vars.NEXT_PUBLIC_API_URL }}
+          V1: ${{ vars.NEXT_PUBLIC_MIDTRANS_SNAP_URL }}
+          V2: ${{ vars.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY }}
+        run: |
+          missing=""
+          [ -n "$V0" ] || missing="$missing NEXT_PUBLIC_API_URL"
+          [ -n "$V1" ] || missing="$missing NEXT_PUBLIC_MIDTRANS_SNAP_URL"
+          [ -n "$V2" ] || missing="$missing NEXT_PUBLIC_MIDTRANS_CLIENT_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error::Variabel GitHub kosong:$missing"
+            echo "Isi di Settings -> Secrets and variables -> Actions -> Variables"
+            exit 1
+          fi
+
       - uses: docker/build-push-action@v6
         with:
           context: .

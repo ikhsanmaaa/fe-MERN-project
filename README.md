@@ -4,10 +4,10 @@ A full-stack web application for concert ticket purchasing and admin event manag
 Built with modern TypeScript technologies and integrated with Midtrans Payment Gateway (Sandbox).
 
  **Live Frontend Demo**  
-https://fe-mern-project.vercel.app/
+https://ticket.ikhsanma.my.id/
 
  **API Documentation (Swagger)**  
-https://mern-project-gamma-jet.vercel.app/api-docs/
+https://ticket.ikhsanma.my.id/api-docs
 
 ---
 

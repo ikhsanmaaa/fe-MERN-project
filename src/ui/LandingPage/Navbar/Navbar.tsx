@@ -128,7 +128,7 @@ const LandingPageNavbar = () => {
                 <DropdownItem
                   key="swagger-docs"
                   as="a"
-                  href="https://mern-project-gamma-jet.vercel.app/api-docs/"
+                  href="https://ticket.ikhsanma.my.id/api-docs"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -349,7 +349,7 @@ const LandingPageNavbar = () => {
         </NavbarMenuItem>
         <NavbarMenuItem>
           <a
-            href="https://mern-project-gamma-jet.vercel.app/api-docs/"
+            href="https://ticket.ikhsanma.my.id/api-docs"
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenu}
