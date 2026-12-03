@@ -3,7 +3,8 @@ import endpoint from "./endpoint.constant";
 import { IBannersPayload, IBannersUpdatePayload } from "@/types/Banner";
 
 const bannerServices = {
-  getBanner: (params?: string) => instance.get(`${endpoint.BANNER}?${params}`),
+  getBanner: (params?: string) =>
+    instance.get(params ? `${endpoint.BANNER}?${params}` : endpoint.BANNER),
   getBannerById: (id: string) => instance.get(`${endpoint.BANNER}/${id}`),
   addBanner: (payload: IBannersPayload) =>
     instance.post(endpoint.BANNER, payload),

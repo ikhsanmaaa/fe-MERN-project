@@ -15,20 +15,24 @@ const Payment = () => {
     transactionStatus === "cancel" ||
     transactionStatus === "expire";
 
+  const isPending = transactionStatus === "pending";
+
   useEffect(() => {
     if (!orderId || !transactionStatus) return;
-    mutateUpdateOrderStatus({
-      orderId,
-      transactionStatus,
-    });
-  }, [orderId, transactionStatus]);
+    if (isSuccess || isFailed) {
+      mutateUpdateOrderStatus({
+        orderId,
+        transactionStatus,
+      });
+    }
+  }, [orderId, transactionStatus, isSuccess, isFailed, mutateUpdateOrderStatus]);
 
   return (
-    <div className="flex w-screen flex-col items-center justify-center gap-10 p-4">
+    <div className="flex min-h-screen w-full flex-col items-center justify-center gap-10 p-4">
       <div className="flex flex-col items-center justify-center gap-10">
         <Image
           src="/images/general/logo.png"
-          alt="logo"
+          alt="Acara logo"
           width={180}
           height={180}
         />
@@ -38,7 +42,7 @@ const Payment = () => {
               ? "/images/illustration/success.svg"
               : "/images/illustration/pending.svg"
           }
-          alt="success"
+          alt={isSuccess ? "Payment success" : "Payment status"}
           width={300}
           height={300}
         />
@@ -46,17 +50,23 @@ const Payment = () => {
       <div className="flex flex-col items-center gap-2 text-center">
         <h1 className="text-3xl font-bold text-danger-500">
           {isSuccess
-            ? `Payment for order id ${orderId} is success!`
-            : `Payment for order id ${orderId} is failed!`}
+            ? `Payment for order ${orderId} succeeded!`
+            : isPending
+              ? `Payment for order ${orderId} is pending`
+              : `Payment for order ${orderId} failed`}
         </h1>
-        <p className="text-xl font-bold text-default-500">
+        <p className="text-lg font-medium text-default-600">
           {isSuccess
-            ? "Thank you for purchasing ticket!"
-            : "Confirmation ticket payment is invalid!"}
+            ? "Thank you for purchasing your ticket!"
+            : isPending
+              ? "Complete your payment to confirm your ticket."
+              : "Ticket payment could not be completed."}
         </p>
         <ButtonSuccess
-          label="check your transaction here"
-          pathname={`/member/transaction/${orderId}`}
+          label="Check your transaction"
+          pathname={
+            orderId ? `/member/transaction/${orderId}` : "/member/transaction"
+          }
         />
       </div>
     </div>

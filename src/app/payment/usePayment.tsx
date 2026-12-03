@@ -37,9 +37,13 @@ const usePayment = () => {
     orderId: string;
     transactionStatus: string;
   }) => {
+    const mappedStatus = mapStatus(transactionStatus);
+    if (mappedStatus !== "completed" && mappedStatus !== "cancelled") {
+      return null;
+    }
     const res = await OrderServices.updateStatusTransaction(
       orderId,
-      mapStatus(transactionStatus),
+      mappedStatus,
     );
     return res;
   };

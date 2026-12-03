@@ -49,7 +49,7 @@ const DetailEventTicket = (props: PropTypes) => {
             color="warning"
             variant="bordered"
             className="font-bold text-warning-500 disabled:opacity-20"
-            disabled={cart?.ticket === ticket?._id}
+            isDisabled={cart?.ticket === ticket?._id}
             onPress={handleAddToCart}
           >
             Add To Cart

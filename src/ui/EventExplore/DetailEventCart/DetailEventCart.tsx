@@ -67,7 +67,7 @@ const DetailEventCart = (props: PropTypes) => {
           <Button
             color="danger"
             size="md"
-            disabled={cart.quantity === 0 || isLoading}
+            isDisabled={cart.quantity === 0 || isLoading}
             className="disabled:bg-danger-200"
             fullWidth
             onPress={onCreateOrder}

@@ -5,9 +5,11 @@ import useChangeUrl from "@/hooks/useChangeUrl";
 import authServices from "@/services/auth.services";
 import eventServices from "@/services/events.services";
 import { useQuery } from "@tanstack/react-query";
+import { useSession } from "next-auth/react";
 import { ChangeEvent, useEffect, useState } from "react";
 
 const useLandingPageLayoutNavbar = () => {
+  const session = useSession();
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
 
@@ -21,6 +23,7 @@ const useLandingPageLayoutNavbar = () => {
   const { data: dataProfile } = useQuery({
     queryKey: ["profile"],
     queryFn: getProfile,
+    enabled: session.status === "authenticated",
   });
 
   const getEventsSearch = async (searchValue: string) => {

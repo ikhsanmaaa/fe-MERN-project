@@ -8,6 +8,7 @@ const useEvent = () => {
   const {
     currentPage,
     currentLimit,
+    currentSearch,
     currentCategory,
     currentIsFeatured,
     currentIsOnline,
@@ -19,6 +20,10 @@ const useEvent = () => {
     params.set("limit", String(currentLimit));
     params.set("page", String(currentPage));
     params.set("isPublish", "true");
+
+    if (currentSearch) {
+      params.set("search", currentSearch);
+    }
 
     if (currentCategory) {
       params.set("category", currentCategory);
@@ -46,6 +51,7 @@ const useEvent = () => {
       "Event",
       currentPage,
       currentLimit,
+      currentSearch,
       currentCategory,
       currentIsFeatured,
       currentIsOnline,

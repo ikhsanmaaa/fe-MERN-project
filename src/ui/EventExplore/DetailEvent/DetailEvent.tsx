@@ -114,6 +114,7 @@ const DetailEvent = () => {
                 <div className="mt-2 flex flex-col gap-8">
                   {dataTicket?.map((ticket: ITicketsPayload) => (
                     <DetailEventTicket
+                      key={ticket._id}
                       ticket={ticket}
                       cart={cart}
                       handleAddToCart={() => handleAddToCart(`${ticket._id}`)}

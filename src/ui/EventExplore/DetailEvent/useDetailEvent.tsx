@@ -33,7 +33,7 @@ const useDetailEvent = () => {
   };
 
   const { data: dataTicket } = useQuery({
-    queryKey: ["Tickets"],
+    queryKey: ["Tickets", dataEvent?._id],
     queryFn: getTicketByEventId,
     enabled: !!dataEvent?._id,
   });
@@ -66,7 +66,7 @@ const useDetailEvent = () => {
         }));
       }
     } else {
-      if (cart.quantity < 1) {
+      if (cart.quantity <= 1) {
         setCart(defaultCart);
       } else {
         setCart((prev: ICart) => ({

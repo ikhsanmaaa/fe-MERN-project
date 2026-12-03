@@ -1,4 +1,4 @@
-import { Fragment, ReactNode } from "react";
+import { ReactNode } from "react";
 import LandingPageNavbar from "./Navbar/Navbar";
 import LandingPageFooter from "./LandingPageFooter/LandingPageFooter";
 
@@ -9,11 +9,13 @@ interface PropTypes {
 const LandingPageLayout = (props: PropTypes) => {
   const { children } = props;
   return (
-    <Fragment>
+    <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#141417]">
       <LandingPageNavbar />
-      <div className="py-10 md:p-6">{children}</div>
+      <main className="mx-auto w-full max-w-screen-xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+        {children}
+      </main>
       <LandingPageFooter />
-    </Fragment>
+    </div>
   );
 };
 
