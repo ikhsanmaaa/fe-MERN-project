@@ -3,6 +3,7 @@
 import eventServices from "@/services/events.services";
 import OrderServices from "@/services/order.services";
 import ticketsServices from "@/services/tickets.services";
+import { addToast } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 
@@ -45,10 +46,30 @@ const useDetailTransaction = () => {
     enabled: !!dataOrder?.ticket,
   });
 
+  const handlePayNow = () => {
+    const token = dataOrder?.paymentToken ?? dataOrder?.payment?.token;
+    if (!token) {
+      addToast({
+        title: "Payment token not found",
+        color: "danger",
+      });
+      return;
+    }
+    if (!(window as any).snap) {
+      addToast({
+        title: "Payment gateway is still loading, please try again",
+        color: "warning",
+      });
+      return;
+    }
+    (window as any).snap.pay(token);
+  };
+
   return {
     dataOrder,
     dataEvent,
     dataTickets,
+    handlePayNow,
   };
 };
 

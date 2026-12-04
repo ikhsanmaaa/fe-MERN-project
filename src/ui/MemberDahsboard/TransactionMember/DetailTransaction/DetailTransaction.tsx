@@ -8,14 +8,15 @@ import Link from "next/link";
 import Script from "next/script";
 import environment from "@/config/environment";
 const DetailTransaction = () => {
-  const { dataOrder, dataEvent, dataTickets } = useDetailTransaction();
+  const { dataOrder, dataEvent, dataTickets, handlePayNow } =
+    useDetailTransaction();
 
   return (
     <Card className="px-5 py-4">
       <Script
         src={environment.MIDTRANS_SNAP_URL}
         data-client-key={environment.MIDTRANS_CLIENT_KEY}
-        strategy="lazyOnload"
+        strategy="afterInteractive"
       />
       <CardBody className="gap-8">
         <div className="flex flex-col gap-2">
@@ -122,7 +123,7 @@ const DetailTransaction = () => {
           <Button
             color="danger"
             className="w-fit"
-            onPress={() => (window as any).snap.pay(dataOrder?.payment?.token)}
+            onPress={handlePayNow}
           >
             Pay Now
           </Button>
